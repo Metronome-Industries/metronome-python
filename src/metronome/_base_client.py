@@ -434,10 +434,15 @@ class BaseClient(Generic[_HttpxClientT, _DefaultStreamT]):
 
     def _build_headers(self, options: FinalRequestOptions, *, retries_taken: int = 0) -> httpx.Headers:
         custom_headers = options.headers or {}
-        headers_dict = _merge_mappings(self.default_headers, custom_headers)
+        # Keep omissions until both sources are merged so they remove inherited headers.
+        merged_headers: dict[str, tuple[str, str | Omit]] = {}
+        for source in (self.default_headers, custom_headers):
+            for name, value in source.items():
+                merged_headers[name.lower()] = (name, value)
+
+        headers_dict = {name: value for name, value in merged_headers.values() if not isinstance(value, Omit)}
         self._validate_headers(headers_dict, custom_headers)
 
-        # headers are case-insensitive while dictionaries are not.
         headers = httpx.Headers(headers_dict)
 
         idempotency_header = self._idempotency_header
