@@ -111,6 +111,59 @@ def _get_open_connections(client: Metronome | AsyncMetronome) -> int:
     return len(pool._requests)
 
 
+@pytest.mark.parametrize("client_type", [Metronome, AsyncMetronome], ids=["sync", "async"])
+@pytest.mark.parametrize(
+    ("default_headers", "extra_headers", "expected"),
+    [
+        pytest.param(None, None, ["Bearer original-token"], id="no-override"),
+        pytest.param(
+            {"Authorization": "Bearer replacement-token"}, None, ["Bearer replacement-token"], id="default-title"
+        ),
+        pytest.param(
+            {"authorization": "Bearer replacement-token"}, None, ["Bearer replacement-token"], id="default-lower"
+        ),
+        pytest.param(
+            {"AUTHORIZATION": "Bearer replacement-token"}, None, ["Bearer replacement-token"], id="default-upper"
+        ),
+        pytest.param(
+            None, {"Authorization": "Bearer replacement-token"}, ["Bearer replacement-token"], id="request-title"
+        ),
+        pytest.param(
+            None, {"authorization": "Bearer replacement-token"}, ["Bearer replacement-token"], id="request-lower"
+        ),
+        pytest.param(
+            None, {"AUTHORIZATION": "Bearer replacement-token"}, ["Bearer replacement-token"], id="request-upper"
+        ),
+        pytest.param(
+            {"authorization": "Bearer default-token"},
+            {"AUTHORIZATION": "Bearer request-token"},
+            ["Bearer request-token"],
+            id="request-over-default",
+        ),
+        pytest.param(None, {"authorization": Omit()}, [], id="request-omit"),
+    ],
+)
+async def test_authorization_headers_are_case_insensitive(
+    client_type: type[Metronome] | type[AsyncMetronome],
+    default_headers: dict[str, str] | None,
+    extra_headers: dict[str, str | Omit] | None,
+    expected: list[str],
+) -> None:
+    client = client_type(base_url=base_url, bearer_token="original-token", default_headers=default_headers)
+    try:
+        request = client._build_request(
+            FinalRequestOptions(method="get", url="/foo", **make_request_options(extra_headers=extra_headers))
+        )
+        assert request.headers.get_list("authorization") == expected
+        raw_authorization = [value.decode() for name, value in request.headers.raw if name.lower() == b"authorization"]
+        assert raw_authorization == expected
+    finally:
+        if isinstance(client, Metronome):
+            client.close()
+        else:
+            await client.close()
+
+
 class TestMetronome:
     @pytest.mark.respx(base_url=base_url)
     def test_raw_response(self, respx_mock: MockRouter, client: Metronome) -> None:
