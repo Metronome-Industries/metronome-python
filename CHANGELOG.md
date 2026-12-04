@@ -1,5 +1,33 @@
 # Changelog
 
+## [4.13.0](https://github.com/Metronome-Industries/metronome-python/compare/v4.12.0...v4.13.0) (2026-12-04)
+
+
+### Features
+
+* **api:** [ORCH-1956] AWS Concurrent Agreements: account ID and License ARN on contract CBPCs ([2055e0b](https://github.com/Metronome-Industries/metronome-python/commit/2055e0b7f8603c2a8d4cbcc4d2ff03bf1e5cb404))
+* **api:** add and update stripe_metadata on contract edit behind a feature flag ([71d8d77](https://github.com/Metronome-Industries/metronome-python/commit/71d8d7701249c6024bbb4fbc67ba0a0fe60569b7))
+* **api:** add stripe_customer_id filter to list customers ([e819e0b](https://github.com/Metronome-Industries/metronome-python/commit/e819e0b993f9a073677a85962ae3f7305af674c0))
+* **api:** add unbillable_invoices_configuration to create customer billing provider configurations ([5bf1297](https://github.com/Metronome-Industries/metronome-python/commit/5bf1297dba5a1a490d5d4db5a8279dd2ebe8f433))
+* **api:** add unbillable_invoices_configuration to customer billing provider configurations ([aa2b77c](https://github.com/Metronome-Industries/metronome-python/commit/aa2b77c89267a36703506ddfe3d4ff26b1827b0c))
+
+
+### Bug Fixes
+
+* **go:** encode path parameters with Metronome generator ([fcda4a1](https://github.com/Metronome-Industries/metronome-python/commit/fcda4a1937f6c4dc8f3ed14679c72ebc2f58c905))
+
+
+### Chores
+
+* promote SDK changes from staging ([c8ec3d5](https://github.com/Metronome-Industries/metronome-python/commit/c8ec3d51504aabb55905fe8b07e579c7679e2d27))
+* reconcile Python production history into staging ([4d79b5d](https://github.com/Metronome-Industries/metronome-python/commit/4d79b5d67b4bb8df1e39190d66331dca9a9ae59d))
+* reconcile Python production history into staging ([8b91f1e](https://github.com/Metronome-Industries/metronome-python/commit/8b91f1ebea50e91149340b1a13366d2267930637))
+
+
+### Documentation
+
+* **api:** [ORCH-3407] show billing provider schedule in contract docs ([5fcc745](https://github.com/Metronome-Industries/metronome-python/commit/5fcc745170c6e84c6b74bbd02222da1b79db6c3c))
+
 ## [4.12.0](https://github.com/Metronome-Industries/metronome-python/compare/v4.11.1...v4.12.0) (2026-10-27)
 
 Adds quantity-based balances, pricing unit management, and cursor pagination for customer contracts.
