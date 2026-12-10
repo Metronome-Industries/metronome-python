@@ -67,6 +67,7 @@ __all__ = [
     "DataAddSubscriptionSubscriptionRate",
     "DataAddSubscriptionSubscriptionRateProduct",
     "DataAddSubscriptionBillingCycleConfig",
+    "DataAddSubscriptionPaymentGateConfig",
     "DataAddSubscriptionSeatConfig",
     "DataAddUsageFilter",
     "DataArchiveCommit",
@@ -155,6 +156,12 @@ class DataAddCommitInvoiceSchedule(BaseModel):
 
     do_not_invoice: Optional[bool] = None
     """If true, this schedule will not generate an invoice."""
+
+    quantity_to_fiat_conversion_rate: Optional[float] = None
+    """
+    Fiat minor units (for example, USD cents) charged per unused native unit of a
+    quantity-based postpaid commit.
+    """
 
     schedule_items: Optional[List[DataAddCommitInvoiceScheduleScheduleItem]] = None
 
@@ -858,6 +865,14 @@ class DataAddSubscriptionBillingCycleConfig(BaseModel):
     """
 
 
+class DataAddSubscriptionPaymentGateConfig(BaseModel):
+    payment_gate_type: Literal["STRIPE"]
+    """Successful Stripe payment gates access to the subscription."""
+
+    tax_type: Optional[Literal["NONE", "STRIPE"]] = None
+    """Determines whether Stripe calculates tax for the payment-gated subscription."""
+
+
 class DataAddSubscriptionSeatConfig(BaseModel):
     seat_group_key: str
     """
@@ -924,6 +939,10 @@ class DataAddSubscription(BaseModel):
 
     name: Optional[str] = None
 
+    paid_quantity: Optional[float] = None
+
+    payment_gate_config: Optional[DataAddSubscriptionPaymentGateConfig] = None
+
     product_custom_fields: Optional[Dict[str, str]] = None
     """
     Custom fields from the subscription product referenced by
@@ -932,6 +951,8 @@ class DataAddSubscription(BaseModel):
     """
 
     seat_config: Optional[DataAddSubscriptionSeatConfig] = None
+
+    status: Optional[Literal["NOT_STARTED", "INCOMPLETE", "ACTIVE", "UNPAID", "ENDED"]] = None
 
 
 class DataAddUsageFilter(BaseModel):
@@ -1030,6 +1051,12 @@ class DataUpdateCommitInvoiceScheduleUpdateScheduleItem(BaseModel):
 
 class DataUpdateCommitInvoiceSchedule(BaseModel):
     add_schedule_items: Optional[List[DataUpdateCommitInvoiceScheduleAddScheduleItem]] = None
+
+    quantity_to_fiat_conversion_rate: Optional[float] = None
+    """
+    Updated fiat minor units (for example, USD cents) charged per unused native unit
+    of a quantity-based postpaid commit.
+    """
 
     remove_schedule_items: Optional[List[DataUpdateCommitInvoiceScheduleRemoveScheduleItem]] = None
 
@@ -1250,6 +1277,14 @@ class DataUpdateDiscountSchedule(BaseModel):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: Optional[float] = None
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: Optional[DataUpdateDiscountScheduleRecurringSchedule] = None
@@ -1540,6 +1575,12 @@ class DataUpdateScheduledChargeInvoiceScheduleUpdateScheduleItem(BaseModel):
 
 class DataUpdateScheduledChargeInvoiceSchedule(BaseModel):
     add_schedule_items: Optional[List[DataUpdateScheduledChargeInvoiceScheduleAddScheduleItem]] = None
+
+    quantity_to_fiat_conversion_rate: Optional[float] = None
+    """
+    Updated fiat minor units (for example, USD cents) charged per unused native unit
+    of a quantity-based postpaid commit.
+    """
 
     remove_schedule_items: Optional[List[DataUpdateScheduledChargeInvoiceScheduleRemoveScheduleItem]] = None
 

@@ -161,6 +161,7 @@ class TestContracts:
                     "invoice_schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -249,6 +250,7 @@ class TestContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -444,6 +446,7 @@ class TestContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "POOLED",
                     },
                     "temporary_id": "temporary_id",
@@ -493,6 +496,7 @@ class TestContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "POOLED",
                     },
                     "temporary_id": "temporary_id",
@@ -533,6 +537,7 @@ class TestContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -623,6 +628,10 @@ class TestContracts:
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "initial_quantity": 0,
                     "name": "name",
+                    "payment_gate_config": {
+                        "payment_gate_type": "STRIPE",
+                        "tax_type": "NONE",
+                    },
                     "quantity_management_mode": "SEAT_BASED",
                     "seat_config": {
                         "initial_seat_ids": ["string"],
@@ -674,6 +683,7 @@ class TestContracts:
                                 "unit_price": 0,
                             }
                         ],
+                        "quantity_to_fiat_conversion_rate": 0,
                         "remove_schedule_items": [{"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
                         "update_schedule_items": [
                             {
@@ -845,6 +855,7 @@ class TestContracts:
                                 "unit_price": 0,
                             }
                         ],
+                        "quantity_to_fiat_conversion_rate": 0,
                         "remove_schedule_items": [{"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
                         "update_schedule_items": [
                             {
@@ -1011,6 +1022,7 @@ class TestContracts:
                         "unit_price": 0,
                     }
                 ],
+                "quantity_to_fiat_conversion_rate": 0,
                 "remove_schedule_items": [{"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
                 "update_schedule_items": [
                     {
@@ -1315,6 +1327,7 @@ class TestAsyncContracts:
                     "invoice_schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -1403,6 +1416,7 @@ class TestAsyncContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -1598,6 +1612,7 @@ class TestAsyncContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "POOLED",
                     },
                     "temporary_id": "temporary_id",
@@ -1647,6 +1662,7 @@ class TestAsyncContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "POOLED",
                     },
                     "temporary_id": "temporary_id",
@@ -1687,6 +1703,7 @@ class TestAsyncContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -1777,6 +1794,10 @@ class TestAsyncContracts:
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "initial_quantity": 0,
                     "name": "name",
+                    "payment_gate_config": {
+                        "payment_gate_type": "STRIPE",
+                        "tax_type": "NONE",
+                    },
                     "quantity_management_mode": "SEAT_BASED",
                     "seat_config": {
                         "initial_seat_ids": ["string"],
@@ -1828,6 +1849,7 @@ class TestAsyncContracts:
                                 "unit_price": 0,
                             }
                         ],
+                        "quantity_to_fiat_conversion_rate": 0,
                         "remove_schedule_items": [{"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
                         "update_schedule_items": [
                             {
@@ -1999,6 +2021,7 @@ class TestAsyncContracts:
                                 "unit_price": 0,
                             }
                         ],
+                        "quantity_to_fiat_conversion_rate": 0,
                         "remove_schedule_items": [{"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
                         "update_schedule_items": [
                             {
@@ -2165,6 +2188,7 @@ class TestAsyncContracts:
                         "unit_price": 0,
                     }
                 ],
+                "quantity_to_fiat_conversion_rate": 0,
                 "remove_schedule_items": [{"id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"}],
                 "update_schedule_items": [
                     {

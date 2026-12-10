@@ -81,11 +81,13 @@ __all__ = [
     "PackageCustomizationsAddSubscriptionProrationRounding",
     "PackageCustomizationsAddSubscriptionSubscriptionRate",
     "PackageCustomizationsAddSubscriptionBillingCycleConfig",
+    "PackageCustomizationsAddSubscriptionPaymentGateConfig",
     "PackageCustomizationsAddSubscriptionSeatConfig",
     "PackageCustomizationsModifyRecurringCommit",
     "PackageCustomizationsModifyRecurringCredit",
     "PackageCustomizationsModifySubscription",
     "PackageCustomizationsModifyUsageStatementSchedule",
+    "PackageCustomizationsSetBillingProviderConfiguration",
     "ProfessionalService",
     "RecurringCommit",
     "RecurringCommitAccessAmount",
@@ -118,6 +120,7 @@ __all__ = [
     "SubscriptionProrationRounding",
     "SubscriptionSubscriptionRate",
     "SubscriptionBillingCycleConfig",
+    "SubscriptionPaymentGateConfig",
     "SubscriptionSeatConfig",
     "Transition",
     "TransitionFutureInvoiceBehavior",
@@ -304,7 +307,7 @@ class CommitAccessScheduleScheduleItem(TypedDict, total=False):
 class CommitAccessSchedule(TypedDict, total=False):
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must match the invoice total; quantity access specifies the committed quantity units.
     """
 
     schedule_items: Required[Iterable[CommitAccessScheduleScheduleItem]]
@@ -386,7 +389,7 @@ class CommitInvoiceScheduleScheduleItem(TypedDict, total=False):
 
 class CommitInvoiceSchedule(TypedDict, total=False):
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this time and only one schedule item is allowed; the total must match access_schedule amount. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access ends. Spend totals must match access; quantity commits require quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to access quantity times the conversion rate. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
     """
 
     credit_type_id: str
@@ -396,6 +399,15 @@ class CommitInvoiceSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: CommitInvoiceScheduleRecurringSchedule
@@ -428,8 +440,8 @@ class Commit(TypedDict, total=False):
     access_schedule: CommitAccessSchedule
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match
-    invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must
+    match the invoice total; quantity access specifies the committed quantity units.
     """
 
     amount: float
@@ -460,10 +472,11 @@ class Commit(TypedDict, total=False):
 
     invoice_schedule: CommitInvoiceSchedule
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this
-    time and only one schedule item is allowed; the total must match access_schedule
-    amount. Optional for "PREPAID" commits: if not provided, this will be a
-    "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access
+    ends. Spend totals must match access; quantity commits require
+    quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+    access quantity times the conversion rate. Optional for "PREPAID" commits: if
+    not provided, this will be a "complimentary" commit with no invoice.
     """
 
     name: str
@@ -481,7 +494,11 @@ class Commit(TypedDict, total=False):
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
 
     rollover_fraction: float
-    """Fraction of unused segments that will be rolled over. Must be between 0 and 1."""
+    """Fraction of unused segments that will be rolled over.
+
+    Must be between 0 and 1. Quantity postpaid commits do not support rollover; omit
+    this field or set it to 0.
+    """
 
     specifiers: Iterable[CommitSpecifierInput]
     """
@@ -656,6 +673,15 @@ class DiscountSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: DiscountScheduleRecurringSchedule
@@ -903,7 +929,7 @@ class PackageCustomizationsAddCommitAccessScheduleScheduleItem(TypedDict, total=
 class PackageCustomizationsAddCommitAccessSchedule(TypedDict, total=False):
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must match the invoice total; quantity access specifies the committed quantity units.
     """
 
     schedule_items: Required[Iterable[PackageCustomizationsAddCommitAccessScheduleScheduleItem]]
@@ -985,7 +1011,7 @@ class PackageCustomizationsAddCommitInvoiceScheduleScheduleItem(TypedDict, total
 
 class PackageCustomizationsAddCommitInvoiceSchedule(TypedDict, total=False):
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this time and only one schedule item is allowed; the total must match access_schedule amount. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access ends. Spend totals must match access; quantity commits require quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to access quantity times the conversion rate. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
     """
 
     credit_type_id: str
@@ -995,6 +1021,15 @@ class PackageCustomizationsAddCommitInvoiceSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: PackageCustomizationsAddCommitInvoiceScheduleRecurringSchedule
@@ -1027,8 +1062,8 @@ class PackageCustomizationsAddCommit(TypedDict, total=False):
     access_schedule: PackageCustomizationsAddCommitAccessSchedule
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match
-    invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must
+    match the invoice total; quantity access specifies the committed quantity units.
     """
 
     amount: float
@@ -1059,10 +1094,11 @@ class PackageCustomizationsAddCommit(TypedDict, total=False):
 
     invoice_schedule: PackageCustomizationsAddCommitInvoiceSchedule
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this
-    time and only one schedule item is allowed; the total must match access_schedule
-    amount. Optional for "PREPAID" commits: if not provided, this will be a
-    "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access
+    ends. Spend totals must match access; quantity commits require
+    quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+    access quantity times the conversion rate. Optional for "PREPAID" commits: if
+    not provided, this will be a "complimentary" commit with no invoice.
     """
 
     name: str
@@ -1080,7 +1116,11 @@ class PackageCustomizationsAddCommit(TypedDict, total=False):
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
 
     rollover_fraction: float
-    """Fraction of unused segments that will be rolled over. Must be between 0 and 1."""
+    """Fraction of unused segments that will be rolled over.
+
+    Must be between 0 and 1. Quantity postpaid commits do not support rollover; omit
+    this field or set it to 0.
+    """
 
     specifiers: Iterable[CommitSpecifierInput]
     """
@@ -1458,6 +1498,15 @@ class PackageCustomizationsAddRecurringCommitSubscriptionConfig(TypedDict, total
         PackageCustomizationsAddRecurringCommitSubscriptionConfigApplySeatIncreaseConfig
     ]
 
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
+
     allocation: Literal["INDIVIDUAL", "POOLED"]
     """If set to POOLED, allocation added per seat is pooled across the account.
 
@@ -1653,6 +1702,15 @@ class PackageCustomizationsAddRecurringCreditSubscriptionConfig(TypedDict, total
     apply_seat_increase_config: Required[
         PackageCustomizationsAddRecurringCreditSubscriptionConfigApplySeatIncreaseConfig
     ]
+
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
 
     allocation: Literal["INDIVIDUAL", "POOLED"]
     """If set to POOLED, allocation added per seat is pooled across the account.
@@ -1858,6 +1916,15 @@ class PackageCustomizationsAddScheduledChargeSchedule(TypedDict, total=False):
     If true, this schedule will not generate an invoice.
     """
 
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
+    """
+
     recurring_schedule: PackageCustomizationsAddScheduledChargeScheduleRecurringSchedule
     """Enter the unit price and quantity for the charge or instead only send the
     amount.
@@ -1959,6 +2026,21 @@ class PackageCustomizationsAddSubscriptionBillingCycleConfig(TypedDict, total=Fa
     """
 
 
+class PackageCustomizationsAddSubscriptionPaymentGateConfig(TypedDict, total=False):
+    payment_gate_type: Required[Literal["STRIPE"]]
+    """Gate access to the subscription based on successful collection of payment.
+
+    Select STRIPE for Metronome to facilitate payment via Stripe.
+    """
+
+    tax_type: Literal["NONE", "STRIPE"]
+    """Stripe tax is only supported for Stripe payment gateway.
+
+    Select NONE if you do not wish Metronome to calculate tax on your behalf.
+    Leaving this field blank will default to NONE.
+    """
+
+
 class PackageCustomizationsAddSubscriptionSeatConfig(TypedDict, total=False):
     initial_seat_ids: Required[SequenceNotStr[str]]
     """The initial assigned seats on this subscription."""
@@ -2005,6 +2087,8 @@ class PackageCustomizationsAddSubscription(TypedDict, total=False):
     """
 
     name: str
+
+    payment_gate_config: PackageCustomizationsAddSubscriptionPaymentGateConfig
 
     quantity_management_mode: Literal["SEAT_BASED", "QUANTITY_ONLY"]
     """Determines how the subscription's quantity is controlled.
@@ -2107,6 +2191,26 @@ class PackageCustomizationsModifyUsageStatementSchedule(TypedDict, total=False):
     """
 
 
+class PackageCustomizationsSetBillingProviderConfiguration(TypedDict, total=False):
+    """
+    Billing provider configuration for the contract, replacing the package's billing provider. Provide either an ID or the provider and delivery method, as for create_contract's billing_provider_configuration. Set billing_provider_configuration_id to null to create the contract with no billing provider.
+    """
+
+    billing_provider: Literal["aws_marketplace", "azure_marketplace", "gcp_marketplace", "stripe", "netsuite"]
+    """Do not specify if using billing_provider_configuration_id."""
+
+    billing_provider_configuration_id: Optional[str]
+    """The Metronome ID of the billing provider configuration.
+
+    Use when a customer has multiple configurations with the same billing provider
+    and delivery method. Otherwise, specify the billing_provider and
+    delivery_method. Null creates the contract with no billing provider.
+    """
+
+    delivery_method: Literal["direct_to_billing_provider", "aws_sqs", "aws_sns"]
+    """Do not specify if using billing_provider_configuration_id."""
+
+
 class PackageCustomizations(TypedDict, total=False):
     """
     Adjustments applied on top of the package's baseline configuration when provisioning the contract.
@@ -2192,6 +2296,15 @@ class PackageCustomizations(TypedDict, total=False):
     modify_usage_statement_schedule: PackageCustomizationsModifyUsageStatementSchedule
     """
     Per-contract adjustments to the usage statement schedule defined on the package.
+    """
+
+    set_billing_provider_configuration: PackageCustomizationsSetBillingProviderConfiguration
+    """
+    Billing provider configuration for the contract, replacing the package's billing
+    provider. Provide either an ID or the provider and delivery method, as for
+    create_contract's billing_provider_configuration. Set
+    billing_provider_configuration_id to null to create the contract with no billing
+    provider.
     """
 
     set_prepaid_balance_threshold_configuration: PrepaidBalanceThresholdConfiguration
@@ -2324,6 +2437,15 @@ class RecurringCommitSubscriptionConfig(TypedDict, total=False):
 
     subscription_id: Required[str]
     """ID of the subscription to configure on the recurring commit/credit."""
+
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
 
     allocation: Literal["INDIVIDUAL", "POOLED"]
     """If set to POOLED, allocation added per seat is pooled across the account.
@@ -2496,6 +2618,15 @@ class RecurringCreditSubscriptionConfig(TypedDict, total=False):
 
     subscription_id: Required[str]
     """ID of the subscription to configure on the recurring commit/credit."""
+
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
 
     allocation: Literal["INDIVIDUAL", "POOLED"]
     """If set to POOLED, allocation added per seat is pooled across the account.
@@ -2742,6 +2873,15 @@ class ScheduledChargeSchedule(TypedDict, total=False):
     If true, this schedule will not generate an invoice.
     """
 
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
+    """
+
     recurring_schedule: ScheduledChargeScheduleRecurringSchedule
     """Enter the unit price and quantity for the charge or instead only send the
     amount.
@@ -2843,6 +2983,21 @@ class SubscriptionBillingCycleConfig(TypedDict, total=False):
     """
 
 
+class SubscriptionPaymentGateConfig(TypedDict, total=False):
+    payment_gate_type: Required[Literal["STRIPE"]]
+    """Gate access to the subscription based on successful collection of payment.
+
+    Select STRIPE for Metronome to facilitate payment via Stripe.
+    """
+
+    tax_type: Literal["NONE", "STRIPE"]
+    """Stripe tax is only supported for Stripe payment gateway.
+
+    Select NONE if you do not wish Metronome to calculate tax on your behalf.
+    Leaving this field blank will default to NONE.
+    """
+
+
 class SubscriptionSeatConfig(TypedDict, total=False):
     initial_seat_ids: Required[SequenceNotStr[str]]
     """The initial assigned seats on this subscription."""
@@ -2889,6 +3044,8 @@ class Subscription(TypedDict, total=False):
     """
 
     name: str
+
+    payment_gate_config: SubscriptionPaymentGateConfig
 
     quantity_management_mode: Literal["SEAT_BASED", "QUANTITY_ONLY"]
     """Determines how the subscription's quantity is controlled.

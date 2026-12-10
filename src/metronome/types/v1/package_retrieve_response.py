@@ -74,6 +74,7 @@ __all__ = [
     "DataSubscriptionSubscriptionRateProduct",
     "DataSubscriptionBillingCycleConfig",
     "DataSubscriptionDuration",
+    "DataSubscriptionPaymentGateConfig",
     "DataSubscriptionSeatConfig",
     "DataSubscriptionStartingAtOffset",
 ]
@@ -149,6 +150,12 @@ class DataCommitInvoiceSchedule(BaseModel):
     """If true, this schedule will not generate an invoice."""
 
     schedule_items: List[DataCommitInvoiceScheduleScheduleItem]
+
+    quantity_to_fiat_conversion_rate: Optional[float] = None
+    """
+    Fiat minor units (for example, USD cents) charged per unused native unit of a
+    quantity-based postpaid commit.
+    """
 
 
 class DataCommit(BaseModel):
@@ -288,6 +295,12 @@ class DataScheduledChargeSchedule(BaseModel):
     credit_type: CreditTypeData
 
     schedule_items: List[DataScheduledChargeScheduleScheduleItem]
+
+    quantity_to_fiat_conversion_rate: Optional[float] = None
+    """
+    Fiat minor units (for example, USD cents) charged per unused native unit of a
+    quantity-based postpaid commit.
+    """
 
 
 class DataScheduledCharge(BaseModel):
@@ -507,6 +520,14 @@ class DataRecurringCommitSubscriptionConfig(BaseModel):
 
     subscription_template_id: str
 
+    access_policy: Optional[Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]] = None
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+    balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+    releases all balances after the first payment.
+    """
+
 
 class DataRecurringCommit(BaseModel):
     id: str
@@ -683,6 +704,14 @@ class DataRecurringCreditSubscriptionConfig(BaseModel):
 
     subscription_template_id: str
 
+    access_policy: Optional[Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]] = None
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the subscription is payment-gated. `BILLING_PERIOD_PAID` releases each
+    balance after payment for its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY`
+    releases all balances after the first payment.
+    """
+
 
 class DataRecurringCredit(BaseModel):
     id: str
@@ -839,6 +868,14 @@ class DataSubscriptionDuration(BaseModel):
     value: int
 
 
+class DataSubscriptionPaymentGateConfig(BaseModel):
+    payment_gate_type: Literal["STRIPE"]
+    """Successful Stripe payment gates access to the subscription."""
+
+    tax_type: Optional[Literal["NONE", "STRIPE"]] = None
+    """Determines whether Stripe calculates tax for the payment-gated subscription."""
+
+
 class DataSubscriptionSeatConfig(BaseModel):
     seat_group_key: str
     """
@@ -886,6 +923,8 @@ class DataSubscription(BaseModel):
     initial_quantity: Optional[float] = None
 
     name: Optional[str] = None
+
+    payment_gate_config: Optional[DataSubscriptionPaymentGateConfig] = None
 
     quantity_management_mode: Optional[Literal["SEAT_BASED", "QUANTITY_ONLY"]] = None
     """Determines how the subscription's quantity is controlled.

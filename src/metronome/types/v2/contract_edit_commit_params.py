@@ -153,6 +153,15 @@ class InvoiceScheduleUpdateScheduleItem(TypedDict, total=False):
 class InvoiceSchedule(TypedDict, total=False):
     add_schedule_items: Iterable[InvoiceScheduleAddScheduleItem]
 
+    quantity_to_fiat_conversion_rate: float
+    """Updated fiat minor units (for example, USD cents) charged per unused native
+    unit.
+
+    Omit to retain the current rate when editing quantity or dates. Only supported
+    for quantity postpaid commits; omit invoice item amounts, quantities, and unit
+    prices.
+    """
+
     remove_schedule_items: Iterable[InvoiceScheduleRemoveScheduleItem]
 
     update_schedule_items: Iterable[InvoiceScheduleUpdateScheduleItem]

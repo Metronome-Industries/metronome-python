@@ -255,6 +255,14 @@ class SubscriptionConfig(BaseModel):
     The subscription configuration for this commit, if it was generated from a recurring commit with a subscription attached.
     """
 
+    access_policy: Optional[Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]] = None
+    """
+    Controls when a customer can access this commit when the attached subscription
+    is payment-gated. `BILLING_PERIOD_PAID` releases the commit after payment for
+    its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the commit after
+    the first payment.
+    """
+
     allocation: Optional[Literal["INDIVIDUAL", "POOLED"]] = None
 
     apply_seat_increase_config: Optional[SubscriptionConfigApplySeatIncreaseConfig] = None
