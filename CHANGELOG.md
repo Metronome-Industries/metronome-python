@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.14.0](https://github.com/Metronome-Industries/metronome-python/compare/v4.13.0...v4.14.0) (2026-12-10)
+
+
+### Features
+
+* add fields and endpoint to support payment gated subscriptions ([156392f](https://github.com/Metronome-Industries/metronome-python/commit/156392fab3e83385f576b04745d870c0e8ba0ecf))
+
+
+### Chores
+
+* promote SDK changes from staging ([3beb406](https://github.com/Metronome-Industries/metronome-python/commit/3beb406bed617b3b7d3845a58e082ca3d2f36e9e))
+
 ## [4.13.0](https://github.com/Metronome-Industries/metronome-python/compare/v4.12.0...v4.13.0) (2026-12-04)
 
 
