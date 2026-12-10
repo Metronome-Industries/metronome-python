@@ -31,9 +31,11 @@ class BillingConfigCreateParams(TypedDict, total=False):
     """
 
     aws_customer_account_id: str
-    """Deprecated and ignored by the server.
+    """Deprecated.
 
-    The customer ID comes from `billing_provider_customer_id`.
+    Ignored and not stored by the server. Plans don't support AWS Concurrent
+    Agreements and don't take an AWS account ID or a License ARN. To send them, use
+    the `setCustomerBillingProviderConfigurations` endpoint on contracts.
     """
 
     aws_customer_id: str

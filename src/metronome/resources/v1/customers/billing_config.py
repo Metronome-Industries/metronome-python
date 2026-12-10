@@ -111,8 +111,9 @@ class BillingConfigResource(SyncAPIResource):
           billing_provider_customer_id: The customer ID in the billing provider's system. For Azure, this is the
               subscription ID.
 
-          aws_customer_account_id: Deprecated and ignored by the server. The customer ID comes from
-              `billing_provider_customer_id`.
+          aws_customer_account_id: Deprecated. Ignored and not stored by the server. Plans don't support AWS
+              Concurrent Agreements and don't take an AWS account ID or a License ARN. To send
+              them, use the `setCustomerBillingProviderConfigurations` endpoint on contracts.
 
           aws_customer_id: Deprecated and ignored by the server. The customer ID comes from
               `billing_provider_customer_id`.
@@ -356,8 +357,9 @@ class AsyncBillingConfigResource(AsyncAPIResource):
           billing_provider_customer_id: The customer ID in the billing provider's system. For Azure, this is the
               subscription ID.
 
-          aws_customer_account_id: Deprecated and ignored by the server. The customer ID comes from
-              `billing_provider_customer_id`.
+          aws_customer_account_id: Deprecated. Ignored and not stored by the server. Plans don't support AWS
+              Concurrent Agreements and don't take an AWS account ID or a License ARN. To send
+              them, use the `setCustomerBillingProviderConfigurations` endpoint on contracts.
 
           aws_customer_id: Deprecated and ignored by the server. The customer ID comes from
               `billing_provider_customer_id`.

@@ -96,7 +96,7 @@ class CommitAccessScheduleScheduleItem(TypedDict, total=False):
 class CommitAccessSchedule(TypedDict, total=False):
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must match the invoice total; quantity access specifies the committed quantity units.
     """
 
     schedule_items: Required[Iterable[CommitAccessScheduleScheduleItem]]
@@ -178,7 +178,7 @@ class CommitInvoiceScheduleScheduleItem(TypedDict, total=False):
 
 class CommitInvoiceSchedule(TypedDict, total=False):
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this time and only one schedule item is allowed; the total must match access_schedule amount. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access ends. Spend totals must match access; quantity commits require quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to access quantity times the conversion rate. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
     """
 
     credit_type_id: str
@@ -188,6 +188,15 @@ class CommitInvoiceSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: CommitInvoiceScheduleRecurringSchedule
@@ -220,8 +229,8 @@ class Commit(TypedDict, total=False):
     access_schedule: CommitAccessSchedule
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match
-    invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must
+    match the invoice total; quantity access specifies the committed quantity units.
     """
 
     amount: float
@@ -252,10 +261,11 @@ class Commit(TypedDict, total=False):
 
     invoice_schedule: CommitInvoiceSchedule
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this
-    time and only one schedule item is allowed; the total must match access_schedule
-    amount. Optional for "PREPAID" commits: if not provided, this will be a
-    "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access
+    ends. Spend totals must match access; quantity commits require
+    quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+    access quantity times the conversion rate. Optional for "PREPAID" commits: if
+    not provided, this will be a "complimentary" commit with no invoice.
     """
 
     name: str
@@ -273,7 +283,11 @@ class Commit(TypedDict, total=False):
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
 
     rollover_fraction: float
-    """Fraction of unused segments that will be rolled over. Must be between 0 and 1."""
+    """Fraction of unused segments that will be rolled over.
+
+    Must be between 0 and 1. Quantity postpaid commits do not support rollover; omit
+    this field or set it to 0.
+    """
 
     specifiers: Iterable[CommitSpecifierInput]
     """
@@ -448,6 +462,15 @@ class DiscountSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: DiscountScheduleRecurringSchedule
@@ -777,6 +800,15 @@ class ScheduledChargeSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: ScheduledChargeScheduleRecurringSchedule

@@ -160,6 +160,14 @@ class SubscriptionConfig(BaseModel):
     The subscription configuration for this credit, if it was generated from a recurring credit with a subscription attached.
     """
 
+    access_policy: Optional[Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]] = None
+    """
+    Controls when a customer can access this credit when the attached subscription
+    is payment-gated. `BILLING_PERIOD_PAID` releases the credit after payment for
+    its billing period. `INITIAL_BILLING_PERIOD_PAID_ONLY` releases the credit after
+    the first payment.
+    """
+
     allocation: Optional[Literal["INDIVIDUAL", "POOLED"]] = None
 
     apply_seat_increase_config: Optional[SubscriptionConfigApplySeatIncreaseConfig] = None

@@ -20,6 +20,7 @@ from metronome.types.v1 import (
     ContractUpdateEndDateResponse,
     ContractListSeatBalancesResponse,
     ContractRetrieveRateScheduleResponse,
+    ContractGetSubscriptionStatusResponse,
     ContractCreateHistoricalInvoicesResponse,
     ContractScheduleProServicesInvoiceResponse,
     ContractGetSubscriptionSeatsHistoryResponse,
@@ -81,6 +82,7 @@ class TestContracts:
                     "invoice_schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -157,6 +159,7 @@ class TestContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -266,6 +269,7 @@ class TestContracts:
                         "invoice_schedule": {
                             "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             "do_not_invoice": True,
+                            "quantity_to_fiat_conversion_rate": 0,
                             "recurring_schedule": {
                                 "amount_distribution": "DIVIDED",
                                 "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -436,6 +440,7 @@ class TestContracts:
                         ],
                         "subscription_config": {
                             "apply_seat_increase_config": {"is_prorated": True},
+                            "access_policy": "BILLING_PERIOD_PAID",
                             "allocation": "INDIVIDUAL",
                             "subscription_id": "subscription_id",
                             "template_subscription_alias": "template_subscription_alias",
@@ -487,6 +492,7 @@ class TestContracts:
                         ],
                         "subscription_config": {
                             "apply_seat_increase_config": {"is_prorated": True},
+                            "access_policy": "BILLING_PERIOD_PAID",
                             "allocation": "INDIVIDUAL",
                             "subscription_id": "subscription_id",
                             "template_subscription_alias": "template_subscription_alias",
@@ -501,6 +507,7 @@ class TestContracts:
                         "schedule": {
                             "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             "do_not_invoice": True,
+                            "quantity_to_fiat_conversion_rate": 0,
                             "recurring_schedule": {
                                 "amount_distribution": "DIVIDED",
                                 "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -562,6 +569,10 @@ class TestContracts:
                         "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "initial_quantity": 0,
                         "name": "name",
+                        "payment_gate_config": {
+                            "payment_gate_type": "STRIPE",
+                            "tax_type": "NONE",
+                        },
                         "quantity_management_mode": "SEAT_BASED",
                         "seat_config": {
                             "initial_seat_ids": ["string"],
@@ -595,6 +606,11 @@ class TestContracts:
                     }
                 ],
                 "modify_usage_statement_schedule": {"billing_anchor_date": parse_datetime("2019-12-27T18:11:19.117Z")},
+                "set_billing_provider_configuration": {
+                    "billing_provider": "aws_marketplace",
+                    "billing_provider_configuration_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    "delivery_method": "direct_to_billing_provider",
+                },
                 "set_prepaid_balance_threshold_configuration": {
                     "commit": {
                         "product_id": "product_id",
@@ -816,6 +832,7 @@ class TestContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -865,6 +882,7 @@ class TestContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -903,6 +921,7 @@ class TestContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -994,6 +1013,10 @@ class TestContracts:
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "initial_quantity": 0,
                     "name": "name",
+                    "payment_gate_config": {
+                        "payment_gate_type": "STRIPE",
+                        "tax_type": "NONE",
+                    },
                     "quantity_management_mode": "SEAT_BASED",
                     "seat_config": {
                         "initial_seat_ids": ["string"],
@@ -1237,6 +1260,7 @@ class TestContracts:
                     "invoice_schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -1313,6 +1337,7 @@ class TestContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -1422,6 +1447,7 @@ class TestContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -1697,6 +1723,43 @@ class TestContracts:
 
             contract = response.parse()
             assert_matches_type(ContractGetSubscriptionSeatsHistoryResponse, contract, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_get_subscription_status(self, client: Metronome) -> None:
+        contract = client.v1.contracts.get_subscription_status(
+            contract_id="da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a",
+            customer_id="0353d10f-9f86-4efb-aeb2-8f207bdfdb4c",
+            subscription_id="2c92a8fa-8c44-4f24-a583-43c447735f62",
+        )
+        assert_matches_type(ContractGetSubscriptionStatusResponse, contract, path=["response"])
+
+    @parametrize
+    def test_raw_response_get_subscription_status(self, client: Metronome) -> None:
+        response = client.v1.contracts.with_raw_response.get_subscription_status(
+            contract_id="da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a",
+            customer_id="0353d10f-9f86-4efb-aeb2-8f207bdfdb4c",
+            subscription_id="2c92a8fa-8c44-4f24-a583-43c447735f62",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        contract = response.parse()
+        assert_matches_type(ContractGetSubscriptionStatusResponse, contract, path=["response"])
+
+    @parametrize
+    def test_streaming_response_get_subscription_status(self, client: Metronome) -> None:
+        with client.v1.contracts.with_streaming_response.get_subscription_status(
+            contract_id="da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a",
+            customer_id="0353d10f-9f86-4efb-aeb2-8f207bdfdb4c",
+            subscription_id="2c92a8fa-8c44-4f24-a583-43c447735f62",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            contract = response.parse()
+            assert_matches_type(ContractGetSubscriptionStatusResponse, contract, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -2094,6 +2157,7 @@ class TestAsyncContracts:
                     "invoice_schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -2170,6 +2234,7 @@ class TestAsyncContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -2279,6 +2344,7 @@ class TestAsyncContracts:
                         "invoice_schedule": {
                             "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             "do_not_invoice": True,
+                            "quantity_to_fiat_conversion_rate": 0,
                             "recurring_schedule": {
                                 "amount_distribution": "DIVIDED",
                                 "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -2449,6 +2515,7 @@ class TestAsyncContracts:
                         ],
                         "subscription_config": {
                             "apply_seat_increase_config": {"is_prorated": True},
+                            "access_policy": "BILLING_PERIOD_PAID",
                             "allocation": "INDIVIDUAL",
                             "subscription_id": "subscription_id",
                             "template_subscription_alias": "template_subscription_alias",
@@ -2500,6 +2567,7 @@ class TestAsyncContracts:
                         ],
                         "subscription_config": {
                             "apply_seat_increase_config": {"is_prorated": True},
+                            "access_policy": "BILLING_PERIOD_PAID",
                             "allocation": "INDIVIDUAL",
                             "subscription_id": "subscription_id",
                             "template_subscription_alias": "template_subscription_alias",
@@ -2514,6 +2582,7 @@ class TestAsyncContracts:
                         "schedule": {
                             "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                             "do_not_invoice": True,
+                            "quantity_to_fiat_conversion_rate": 0,
                             "recurring_schedule": {
                                 "amount_distribution": "DIVIDED",
                                 "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -2575,6 +2644,10 @@ class TestAsyncContracts:
                         "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "initial_quantity": 0,
                         "name": "name",
+                        "payment_gate_config": {
+                            "payment_gate_type": "STRIPE",
+                            "tax_type": "NONE",
+                        },
                         "quantity_management_mode": "SEAT_BASED",
                         "seat_config": {
                             "initial_seat_ids": ["string"],
@@ -2608,6 +2681,11 @@ class TestAsyncContracts:
                     }
                 ],
                 "modify_usage_statement_schedule": {"billing_anchor_date": parse_datetime("2019-12-27T18:11:19.117Z")},
+                "set_billing_provider_configuration": {
+                    "billing_provider": "aws_marketplace",
+                    "billing_provider_configuration_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                    "delivery_method": "direct_to_billing_provider",
+                },
                 "set_prepaid_balance_threshold_configuration": {
                     "commit": {
                         "product_id": "product_id",
@@ -2829,6 +2907,7 @@ class TestAsyncContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -2878,6 +2957,7 @@ class TestAsyncContracts:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -2916,6 +2996,7 @@ class TestAsyncContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -3007,6 +3088,10 @@ class TestAsyncContracts:
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "initial_quantity": 0,
                     "name": "name",
+                    "payment_gate_config": {
+                        "payment_gate_type": "STRIPE",
+                        "tax_type": "NONE",
+                    },
                     "quantity_management_mode": "SEAT_BASED",
                     "seat_config": {
                         "initial_seat_ids": ["string"],
@@ -3250,6 +3335,7 @@ class TestAsyncContracts:
                     "invoice_schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -3326,6 +3412,7 @@ class TestAsyncContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -3435,6 +3522,7 @@ class TestAsyncContracts:
                     "schedule": {
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                         "recurring_schedule": {
                             "amount_distribution": "DIVIDED",
                             "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -3710,6 +3798,43 @@ class TestAsyncContracts:
 
             contract = await response.parse()
             assert_matches_type(ContractGetSubscriptionSeatsHistoryResponse, contract, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_get_subscription_status(self, async_client: AsyncMetronome) -> None:
+        contract = await async_client.v1.contracts.get_subscription_status(
+            contract_id="da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a",
+            customer_id="0353d10f-9f86-4efb-aeb2-8f207bdfdb4c",
+            subscription_id="2c92a8fa-8c44-4f24-a583-43c447735f62",
+        )
+        assert_matches_type(ContractGetSubscriptionStatusResponse, contract, path=["response"])
+
+    @parametrize
+    async def test_raw_response_get_subscription_status(self, async_client: AsyncMetronome) -> None:
+        response = await async_client.v1.contracts.with_raw_response.get_subscription_status(
+            contract_id="da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a",
+            customer_id="0353d10f-9f86-4efb-aeb2-8f207bdfdb4c",
+            subscription_id="2c92a8fa-8c44-4f24-a583-43c447735f62",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        contract = await response.parse()
+        assert_matches_type(ContractGetSubscriptionStatusResponse, contract, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_get_subscription_status(self, async_client: AsyncMetronome) -> None:
+        async with async_client.v1.contracts.with_streaming_response.get_subscription_status(
+            contract_id="da4fe8ae-3f52-4bca-aadb-1ac21fbaaa2a",
+            customer_id="0353d10f-9f86-4efb-aeb2-8f207bdfdb4c",
+            subscription_id="2c92a8fa-8c44-4f24-a583-43c447735f62",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            contract = await response.parse()
+            assert_matches_type(ContractGetSubscriptionStatusResponse, contract, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

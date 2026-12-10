@@ -1,10 +1,8 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import TYPE_CHECKING, Dict, List, Union, Optional
+from typing import Dict, List, Union, Optional
 from datetime import datetime
 from typing_extensions import Literal, TypeAlias
-
-from pydantic import Field as FieldInfo
 
 from .tier import Tier
 from .discount import Discount
@@ -53,7 +51,6 @@ __all__ = [
     "UsageStatementSchedule",
     "BillingProviderConfigurationSchedule",
     "BillingProviderConfigurationScheduleBillingProviderConfiguration",
-    "BillingProviderConfigurationScheduleBillingProviderConfigurationConfiguration",
     "BillingProviderConfigurationScheduleBillingProviderConfigurationUnbillableInvoicesConfiguration",
     "Credit",
     "CreditProduct",
@@ -69,7 +66,6 @@ __all__ = [
     "CreditLedgerCreditRolloverLedgerEntry",
     "CreditRolledOverFrom",
     "CustomerBillingProviderConfiguration",
-    "CustomerBillingProviderConfigurationConfiguration",
     "CustomerBillingProviderConfigurationUnbillableInvoicesConfiguration",
     "HasMore",
     "HierarchyConfiguration",
@@ -112,6 +108,7 @@ __all__ = [
     "SubscriptionSubscriptionRate",
     "SubscriptionSubscriptionRateProduct",
     "SubscriptionBillingCycleConfig",
+    "SubscriptionPaymentGateConfig",
     "SubscriptionSeatConfig",
 ]
 
@@ -555,39 +552,6 @@ class UsageStatementSchedule(BaseModel):
     frequency: Literal["MONTHLY", "QUARTERLY", "SEMI_ANNUAL", "ANNUAL", "WEEKLY"]
 
 
-class BillingProviderConfigurationScheduleBillingProviderConfigurationConfiguration(BaseModel):
-    """Configuration for the billing provider.
-
-    The structure of this object is specific to the billing provider.
-    """
-
-    aws_customer_account_id: Optional[str] = None
-    """AWS Marketplace only.
-
-    The buyer's 12 digit AWS account ID. Must be sent together with
-    `aws_license_arn`.
-    """
-
-    aws_license_arn: Optional[str] = None
-    """AWS Marketplace only.
-
-    The ARN of the buyer's AWS License Manager license for this purchase. Must be
-    sent together with `aws_customer_account_id`.
-    """
-
-    if TYPE_CHECKING:
-        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
-        # value to this field, so for compatibility we avoid doing it at runtime.
-        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
-
-        # Stub to indicate that arbitrary properties are accepted.
-        # To access properties that are not valid identifiers you can use `getattr`, e.g.
-        # `getattr(obj, '$type')`
-        def __getattr__(self, attr: str) -> object: ...
-    else:
-        __pydantic_extra__: Dict[str, object]
-
-
 class BillingProviderConfigurationScheduleBillingProviderConfigurationUnbillableInvoicesConfiguration(BaseModel):
     """
     An individual rule that, when evaluated to true, indicates that any invoices for this billing provider will not be sent to its associated destination for the associated contract. Rules only apply to the specified `invoice_type` (or all invoices if omitted) and `fiat_credit_type_id` (or all invoices if omitted). Rule precedence is evaluated from more specific to less specific. This method will fail with a 400 if multiple rules with the same specificity are included.
@@ -634,7 +598,7 @@ class BillingProviderConfigurationScheduleBillingProviderConfiguration(BaseModel
     ]
     """The billing provider set for this configuration."""
 
-    configuration: BillingProviderConfigurationScheduleBillingProviderConfigurationConfiguration
+    configuration: Dict[str, object]
     """Configuration for the billing provider.
 
     The structure of this object is specific to the billing provider.
@@ -890,39 +854,6 @@ class Credit(BaseModel):
     """Attach a subscription to the recurring commit/credit."""
 
 
-class CustomerBillingProviderConfigurationConfiguration(BaseModel):
-    """Configuration for the billing provider.
-
-    The structure of this object is specific to the billing provider.
-    """
-
-    aws_customer_account_id: Optional[str] = None
-    """AWS Marketplace only.
-
-    The buyer's 12 digit AWS account ID. Must be sent together with
-    `aws_license_arn`.
-    """
-
-    aws_license_arn: Optional[str] = None
-    """AWS Marketplace only.
-
-    The ARN of the buyer's AWS License Manager license for this purchase. Must be
-    sent together with `aws_customer_account_id`.
-    """
-
-    if TYPE_CHECKING:
-        # Some versions of Pydantic <2.8.0 have a bug and don’t allow assigning a
-        # value to this field, so for compatibility we avoid doing it at runtime.
-        __pydantic_extra__: Dict[str, object] = FieldInfo(init=False)  # pyright: ignore[reportIncompatibleVariableOverride]
-
-        # Stub to indicate that arbitrary properties are accepted.
-        # To access properties that are not valid identifiers you can use `getattr`, e.g.
-        # `getattr(obj, '$type')`
-        def __getattr__(self, attr: str) -> object: ...
-    else:
-        __pydantic_extra__: Dict[str, object]
-
-
 class CustomerBillingProviderConfigurationUnbillableInvoicesConfiguration(BaseModel):
     """
     An individual rule that, when evaluated to true, indicates that any invoices for this billing provider will not be sent to its associated destination for the associated contract. Rules only apply to the specified `invoice_type` (or all invoices if omitted) and `fiat_credit_type_id` (or all invoices if omitted). Rule precedence is evaluated from more specific to less specific. This method will fail with a 400 if multiple rules with the same specificity are included.
@@ -969,7 +900,7 @@ class CustomerBillingProviderConfiguration(BaseModel):
     ]
     """The billing provider set for this configuration."""
 
-    configuration: CustomerBillingProviderConfigurationConfiguration
+    configuration: Dict[str, object]
     """Configuration for the billing provider.
 
     The structure of this object is specific to the billing provider.
@@ -1578,6 +1509,14 @@ class SubscriptionBillingCycleConfig(BaseModel):
     """
 
 
+class SubscriptionPaymentGateConfig(BaseModel):
+    payment_gate_type: Literal["STRIPE"]
+    """Successful Stripe payment gates access to the subscription."""
+
+    tax_type: Optional[Literal["NONE", "STRIPE"]] = None
+    """Determines whether Stripe calculates tax for the payment-gated subscription."""
+
+
 class SubscriptionSeatConfig(BaseModel):
     seat_group_key: str
     """
@@ -1644,6 +1583,10 @@ class Subscription(BaseModel):
 
     name: Optional[str] = None
 
+    paid_quantity: Optional[float] = None
+
+    payment_gate_config: Optional[SubscriptionPaymentGateConfig] = None
+
     product_custom_fields: Optional[Dict[str, str]] = None
     """
     Custom fields from the subscription product referenced by
@@ -1652,6 +1595,8 @@ class Subscription(BaseModel):
     """
 
     seat_config: Optional[SubscriptionSeatConfig] = None
+
+    status: Optional[Literal["NOT_STARTED", "INCOMPLETE", "ACTIVE", "UNPAID", "ENDED"]] = None
 
 
 class ContractV2(BaseModel):

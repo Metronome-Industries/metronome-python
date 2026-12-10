@@ -76,6 +76,7 @@ __all__ = [
     "AddSubscriptionProrationRounding",
     "AddSubscriptionSubscriptionRate",
     "AddSubscriptionBillingCycleConfig",
+    "AddSubscriptionPaymentGateConfig",
     "AddSubscriptionSeatConfig",
     "ArchiveCommit",
     "ArchiveCredit",
@@ -310,7 +311,7 @@ class AddCommitAccessScheduleScheduleItem(TypedDict, total=False):
 class AddCommitAccessSchedule(TypedDict, total=False):
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must match the invoice total; quantity access specifies the committed quantity units.
     """
 
     schedule_items: Required[Iterable[AddCommitAccessScheduleScheduleItem]]
@@ -391,7 +392,7 @@ class AddCommitInvoiceScheduleScheduleItem(TypedDict, total=False):
 
 class AddCommitInvoiceSchedule(TypedDict, total=False):
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this time and only one schedule item is allowed; the total must match access_schedule amount. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access ends. Spend totals must match access; quantity commits require quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to access quantity times the conversion rate. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
     """
 
     credit_type_id: str
@@ -401,6 +402,14 @@ class AddCommitInvoiceSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: AddCommitInvoiceScheduleRecurringSchedule
@@ -500,8 +509,8 @@ class AddCommit(TypedDict, total=False):
     access_schedule: AddCommitAccessSchedule
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match
-    invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must
+    match the invoice total; quantity access specifies the committed quantity units.
     """
 
     amount: float
@@ -532,10 +541,11 @@ class AddCommit(TypedDict, total=False):
 
     invoice_schedule: AddCommitInvoiceSchedule
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this
-    time and only one schedule item is allowed; the total must match access_schedule
-    amount. Optional for "PREPAID" commits: if not provided, this will be a
-    "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access
+    ends. Spend totals must match access; quantity commits require
+    quantity_to_fiat_conversion_rate and an explicit fiat invoice total equal to
+    access quantity times the conversion rate. Optional for "PREPAID" commits: if
+    not provided, this will be a "complimentary" commit with no invoice.
     """
 
     name: str
@@ -734,6 +744,14 @@ class AddDiscountSchedule(TypedDict, total=False):
     """This field is only applicable to commit invoice schedules.
 
     If true, this schedule will not generate an invoice.
+    """
+
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
     """
 
     recurring_schedule: AddDiscountScheduleRecurringSchedule
@@ -1024,6 +1042,15 @@ class AddRecurringCommitSubscriptionConfig(TypedDict, total=False):
     subscription_id: Required[str]
     """ID of the subscription to configure on the recurring commit/credit."""
 
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
+
     allocation: Literal["POOLED", "INDIVIDUAL"]
     """If set to POOLED, allocation added per seat is pooled across the account.
 
@@ -1196,6 +1223,15 @@ class AddRecurringCreditSubscriptionConfig(TypedDict, total=False):
 
     subscription_id: Required[str]
     """ID of the subscription to configure on the recurring commit/credit."""
+
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
 
     allocation: Literal["POOLED", "INDIVIDUAL"]
     """If set to POOLED, allocation added per seat is pooled across the account.
@@ -1444,6 +1480,14 @@ class AddScheduledChargeSchedule(TypedDict, total=False):
     If true, this schedule will not generate an invoice.
     """
 
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
+    """
+
     recurring_schedule: AddScheduledChargeScheduleRecurringSchedule
     """Enter the unit price and quantity for the charge or instead only send the
     amount.
@@ -1544,6 +1588,21 @@ class AddSubscriptionBillingCycleConfig(TypedDict, total=False):
     """
 
 
+class AddSubscriptionPaymentGateConfig(TypedDict, total=False):
+    payment_gate_type: Required[Literal["STRIPE"]]
+    """Gate access to the subscription based on successful collection of payment.
+
+    Select STRIPE for Metronome to facilitate payment via Stripe.
+    """
+
+    tax_type: Literal["NONE", "STRIPE"]
+    """Stripe tax is only supported for Stripe payment gateway.
+
+    Select NONE if you do not wish Metronome to calculate tax on your behalf.
+    Leaving this field blank will default to NONE.
+    """
+
+
 class AddSubscriptionSeatConfig(TypedDict, total=False):
     initial_seat_ids: Required[SequenceNotStr[str]]
     """The initial assigned seats on this subscription."""
@@ -1590,6 +1649,8 @@ class AddSubscription(TypedDict, total=False):
     """
 
     name: str
+
+    payment_gate_config: AddSubscriptionPaymentGateConfig
 
     quantity_management_mode: Literal["SEAT_BASED", "QUANTITY_ONLY"]
     """Determines how the subscription's quantity is controlled.
@@ -1693,6 +1754,15 @@ class UpdateCommitInvoiceScheduleUpdateScheduleItem(TypedDict, total=False):
 
 class UpdateCommitInvoiceSchedule(TypedDict, total=False):
     add_schedule_items: Iterable[UpdateCommitInvoiceScheduleAddScheduleItem]
+
+    quantity_to_fiat_conversion_rate: float
+    """Updated fiat minor units (for example, USD cents) charged per unused native
+    unit.
+
+    Omit to retain the current rate when editing quantity or dates. Only supported
+    for quantity postpaid commits; omit invoice item amounts, quantities, and unit
+    prices.
+    """
 
     remove_schedule_items: Iterable[UpdateCommitInvoiceScheduleRemoveScheduleItem]
 
@@ -2093,6 +2163,15 @@ class UpdateScheduledChargeInvoiceScheduleUpdateScheduleItem(TypedDict, total=Fa
 
 class UpdateScheduledChargeInvoiceSchedule(TypedDict, total=False):
     add_schedule_items: Iterable[UpdateScheduledChargeInvoiceScheduleAddScheduleItem]
+
+    quantity_to_fiat_conversion_rate: float
+    """Updated fiat minor units (for example, USD cents) charged per unused native
+    unit.
+
+    Omit to retain the current rate when editing quantity or dates. Only supported
+    for quantity postpaid commits; omit invoice item amounts, quantities, and unit
+    prices.
+    """
 
     remove_schedule_items: Iterable[UpdateScheduledChargeInvoiceScheduleRemoveScheduleItem]
 

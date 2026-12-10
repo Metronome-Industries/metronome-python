@@ -114,6 +114,9 @@ from .dashboard_get_embeddable_url_response import (
 from .contract_retrieve_rate_schedule_params import (
     ContractRetrieveRateScheduleParams as ContractRetrieveRateScheduleParams,
 )
+from .contract_get_subscription_status_params import (
+    ContractGetSubscriptionStatusParams as ContractGetSubscriptionStatusParams,
+)
 from .customer_list_billable_metrics_response import (
     CustomerListBillableMetricsResponse as CustomerListBillableMetricsResponse,
 )
@@ -125,6 +128,9 @@ from .contract_retrieve_rate_schedule_response import (
 )
 from .package_list_contracts_on_package_params import (
     PackageListContractsOnPackageParams as PackageListContractsOnPackageParams,
+)
+from .contract_get_subscription_status_response import (
+    ContractGetSubscriptionStatusResponse as ContractGetSubscriptionStatusResponse,
 )
 from .setting_upsert_avalara_credentials_params import (
     SettingUpsertAvalaraCredentialsParams as SettingUpsertAvalaraCredentialsParams,

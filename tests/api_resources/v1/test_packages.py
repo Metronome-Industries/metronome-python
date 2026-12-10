@@ -82,6 +82,7 @@ class TestPackages:
                         ],
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                     },
                     "name": "x",
                     "priority": 0,
@@ -314,6 +315,7 @@ class TestPackages:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -367,6 +369,7 @@ class TestPackages:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -387,6 +390,7 @@ class TestPackages:
                             }
                         ],
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        "quantity_to_fiat_conversion_rate": 0,
                     },
                     "custom_fields": {"foo": "string"},
                     "name": "x",
@@ -463,6 +467,10 @@ class TestPackages:
                     },
                     "initial_quantity": 0,
                     "name": "name",
+                    "payment_gate_config": {
+                        "payment_gate_type": "STRIPE",
+                        "tax_type": "NONE",
+                    },
                     "quantity_management_mode": "SEAT_BASED",
                     "seat_config": {
                         "seat_group_key": "seat_group_key",
@@ -714,6 +722,7 @@ class TestAsyncPackages:
                         ],
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
                         "do_not_invoice": True,
+                        "quantity_to_fiat_conversion_rate": 0,
                     },
                     "name": "x",
                     "priority": 0,
@@ -946,6 +955,7 @@ class TestAsyncPackages:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -999,6 +1009,7 @@ class TestAsyncPackages:
                     "subscription_config": {
                         "apply_seat_increase_config": {"is_prorated": True},
                         "subscription_id": "subscription_id",
+                        "access_policy": "BILLING_PERIOD_PAID",
                         "allocation": "INDIVIDUAL",
                     },
                     "temporary_id": "temporary_id",
@@ -1019,6 +1030,7 @@ class TestAsyncPackages:
                             }
                         ],
                         "credit_type_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+                        "quantity_to_fiat_conversion_rate": 0,
                     },
                     "custom_fields": {"foo": "string"},
                     "name": "x",
@@ -1095,6 +1107,10 @@ class TestAsyncPackages:
                     },
                     "initial_quantity": 0,
                     "name": "name",
+                    "payment_gate_config": {
+                        "payment_gate_type": "STRIPE",
+                        "tax_type": "NONE",
+                    },
                     "quantity_management_mode": "SEAT_BASED",
                     "seat_config": {
                         "seat_group_key": "seat_group_key",

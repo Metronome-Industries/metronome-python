@@ -69,6 +69,7 @@ class TestCommits:
             invoice_schedule={
                 "credit_type_id": "2714e483-4ff1-48e4-9e25-ac732e8f24f2",
                 "do_not_invoice": False,
+                "quantity_to_fiat_conversion_rate": 0,
                 "recurring_schedule": {
                     "amount_distribution": "DIVIDED",
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
@@ -296,6 +297,7 @@ class TestAsyncCommits:
             invoice_schedule={
                 "credit_type_id": "2714e483-4ff1-48e4-9e25-ac732e8f24f2",
                 "do_not_invoice": False,
+                "quantity_to_fiat_conversion_rate": 0,
                 "recurring_schedule": {
                     "amount_distribution": "DIVIDED",
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),

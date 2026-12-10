@@ -221,6 +221,15 @@ class InvoiceSchedule(TypedDict, total=False):
     If true, this schedule will not generate an invoice.
     """
 
+    quantity_to_fiat_conversion_rate: float
+    """Positive conversion rate from unused quantity units to the invoice currency.
+
+    Must be greater than zero; zero-rate postpaid settlement is not supported.
+    Required when adding quantity postpaid commits. Specify invoice amount or both
+    unit_price and quantity; the invoice total must equal access quantity times this
+    rate.
+    """
+
     recurring_schedule: InvoiceScheduleRecurringSchedule
     """Enter the unit price and quantity for the charge or instead only send the
     amount.

@@ -18,6 +18,7 @@ __all__ = [
     "SubscriptionRate",
     "SubscriptionRateProduct",
     "BillingCycleConfig",
+    "PaymentGateConfig",
     "SeatConfig",
 ]
 
@@ -101,6 +102,14 @@ class BillingCycleConfig(BaseModel):
     """
 
 
+class PaymentGateConfig(BaseModel):
+    payment_gate_type: Literal["STRIPE"]
+    """Successful Stripe payment gates access to the subscription."""
+
+    tax_type: Optional[Literal["NONE", "STRIPE"]] = None
+    """Determines whether Stripe calculates tax for the payment-gated subscription."""
+
+
 class SeatConfig(BaseModel):
     seat_group_key: str
     """
@@ -167,6 +176,10 @@ class Subscription(BaseModel):
 
     name: Optional[str] = None
 
+    paid_quantity: Optional[float] = None
+
+    payment_gate_config: Optional[PaymentGateConfig] = None
+
     product_custom_fields: Optional[Dict[str, str]] = None
     """
     Custom fields from the subscription product referenced by
@@ -175,3 +188,5 @@ class Subscription(BaseModel):
     """
 
     seat_config: Optional[SeatConfig] = None
+
+    status: Optional[Literal["NOT_STARTED", "INCOMPLETE", "ACTIVE", "UNPAID", "ENDED"]] = None

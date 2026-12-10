@@ -68,6 +68,7 @@ __all__ = [
     "SubscriptionSubscriptionRate",
     "SubscriptionBillingCycleConfig",
     "SubscriptionDuration",
+    "SubscriptionPaymentGateConfig",
     "SubscriptionSeatConfig",
     "SubscriptionStartingAtOffset",
     "UsageStatementSchedule",
@@ -203,7 +204,7 @@ class CommitAccessScheduleScheduleItem(TypedDict, total=False):
 class CommitAccessSchedule(TypedDict, total=False):
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must match the invoice total; quantity access specifies the native unit obligation.
     """
 
     schedule_items: Required[Iterable[CommitAccessScheduleScheduleItem]]
@@ -231,13 +232,13 @@ class CommitInvoiceScheduleScheduleItem(TypedDict, total=False):
     date_offset: Required[CommitInvoiceScheduleScheduleItemDateOffset]
     """Date relative to the contract start date."""
 
-    quantity: Required[float]
+    quantity: float
     """Quantity for the charge.
 
     Will be multiplied by unit_price to determine the amount.
     """
 
-    unit_price: Required[float]
+    unit_price: float
     """Unit price for the charge.
 
     Will be multiplied by quantity to determine the amount.
@@ -246,11 +247,14 @@ class CommitInvoiceScheduleScheduleItem(TypedDict, total=False):
 
 class CommitInvoiceSchedule(TypedDict, total=False):
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this time and only one schedule item is allowed; the total must match access_schedule amount. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access ends. Spend totals must match access; quantity commits require quantity_to_fiat_conversion_rate and invoice items containing only date_offset. Optional for "PREPAID" commits: if not provided, this will be a "complimentary" commit with no invoice.
     """
 
     schedule_items: Required[Iterable[CommitInvoiceScheduleScheduleItem]]
-    """Either provide amount or provide both unit_price and quantity."""
+    """
+    Provide both unit_price and quantity, except for quantity postpaid commits,
+    which require only date_offset.
+    """
 
     credit_type_id: str
     """Defaults to USD (cents) if not passed."""
@@ -258,13 +262,20 @@ class CommitInvoiceSchedule(TypedDict, total=False):
     do_not_invoice: bool
     """If true, this schedule will not generate an invoice."""
 
+    quantity_to_fiat_conversion_rate: float
+    """
+    Fiat minor units (for example, USD cents) per unused native unit of a
+    quantity-based postpaid commit. When provided, invoice items contain only
+    date_offset.
+    """
+
 
 class Commit(TypedDict, total=False):
     access_schedule: Required[CommitAccessSchedule]
     """Required: Schedule for distributing the commit to the customer.
 
-    For "POSTPAID" commits only one schedule item is allowed and amount must match
-    invoice_schedule total.
+    For "POSTPAID" commits only one schedule item is allowed. Spend access must
+    match the invoice total; quantity access specifies the native unit obligation.
     """
 
     product_id: Required[str]
@@ -293,10 +304,11 @@ class Commit(TypedDict, total=False):
 
     invoice_schedule: CommitInvoiceSchedule
     """
-    Required for "POSTPAID" commits: the true up invoice will be generated at this
-    time and only one schedule item is allowed; the total must match access_schedule
-    amount. Optional for "PREPAID" commits: if not provided, this will be a
-    "complimentary" commit with no invoice.
+    Required for "POSTPAID" commits: one true-up invoice date at or after access
+    ends. Spend totals must match access; quantity commits require
+    quantity_to_fiat_conversion_rate and invoice items containing only date_offset.
+    Optional for "PREPAID" commits: if not provided, this will be a "complimentary"
+    commit with no invoice.
     """
 
     name: str
@@ -704,6 +716,15 @@ class RecurringCommitSubscriptionConfig(TypedDict, total=False):
     subscription_id: Required[str]
     """ID of the subscription to configure on the recurring commit/credit."""
 
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
+
     allocation: Literal["INDIVIDUAL", "POOLED"]
     """If set to POOLED, allocation added per seat is pooled across the account.
 
@@ -897,6 +918,15 @@ class RecurringCreditSubscriptionConfig(TypedDict, total=False):
     subscription_id: Required[str]
     """ID of the subscription to configure on the recurring commit/credit."""
 
+    access_policy: Literal["BILLING_PERIOD_PAID", "INITIAL_BILLING_PERIOD_PAID_ONLY"]
+    """
+    Controls when a customer can access recurring commit or credit child balances
+    when the attached subscription is payment-gated. `BILLING_PERIOD_PAID` releases
+    each balance after payment for its billing period.
+    `INITIAL_BILLING_PERIOD_PAID_ONLY` releases all balances after the first
+    payment.
+    """
+
     allocation: Literal["INDIVIDUAL", "POOLED"]
     """If set to POOLED, allocation added per seat is pooled across the account.
 
@@ -1015,13 +1045,13 @@ class ScheduledChargeScheduleScheduleItem(TypedDict, total=False):
     date_offset: Required[ScheduledChargeScheduleScheduleItemDateOffset]
     """Date relative to the contract start date."""
 
-    quantity: Required[float]
+    quantity: float
     """Quantity for the charge.
 
     Will be multiplied by unit_price to determine the amount.
     """
 
-    unit_price: Required[float]
+    unit_price: float
     """Unit price for the charge.
 
     Will be multiplied by quantity to determine the amount.
@@ -1032,10 +1062,20 @@ class ScheduledChargeSchedule(TypedDict, total=False):
     """Must provide schedule_items."""
 
     schedule_items: Required[Iterable[ScheduledChargeScheduleScheduleItem]]
-    """Either provide amount or provide both unit_price and quantity."""
+    """
+    Provide both unit_price and quantity, except for quantity postpaid commits,
+    which require only date_offset.
+    """
 
     credit_type_id: str
     """Defaults to USD (cents) if not passed."""
+
+    quantity_to_fiat_conversion_rate: float
+    """
+    Fiat minor units (for example, USD cents) per unused native unit of a
+    quantity-based postpaid commit. When provided, invoice items contain only
+    date_offset.
+    """
 
 
 class ScheduledCharge(TypedDict, total=False):
@@ -1137,6 +1177,21 @@ class SubscriptionDuration(TypedDict, total=False):
     value: Required[int]
 
 
+class SubscriptionPaymentGateConfig(TypedDict, total=False):
+    payment_gate_type: Required[Literal["STRIPE"]]
+    """Gate access to the subscription based on successful collection of payment.
+
+    Select STRIPE for Metronome to facilitate payment via Stripe.
+    """
+
+    tax_type: Literal["NONE", "STRIPE"]
+    """Stripe tax is only supported for Stripe payment gateway.
+
+    Select NONE if you do not wish Metronome to calculate tax on your behalf.
+    Leaving this field blank will default to NONE.
+    """
+
+
 class SubscriptionSeatConfig(TypedDict, total=False):
     seat_group_key: Required[str]
     """
@@ -1190,6 +1245,8 @@ class Subscription(TypedDict, total=False):
     """
 
     name: str
+
+    payment_gate_config: SubscriptionPaymentGateConfig
 
     quantity_management_mode: Literal["SEAT_BASED", "QUANTITY_ONLY"]
     """Determines how the subscription's quantity is controlled.
