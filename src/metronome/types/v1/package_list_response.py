@@ -564,6 +564,9 @@ class RecurringCommit(BaseModel):
     applicable_product_tags: Optional[List[str]] = None
     """Will be passed down to the individual commits"""
 
+    custom_fields: Optional[Dict[str, str]] = None
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: Optional[str] = None
 
     duration: Optional[RecurringCommitDuration] = None
@@ -747,6 +750,9 @@ class RecurringCredit(BaseModel):
 
     applicable_product_tags: Optional[List[str]] = None
     """Will be passed down to the individual commits"""
+
+    custom_fields: Optional[Dict[str, str]] = None
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: Optional[str] = None
 

@@ -283,6 +283,9 @@ class DataContractRecurringCommit(BaseModel):
 
     contract: Optional[DataContractRecurringCommitContract] = None
 
+    custom_fields: Optional[Dict[str, str]] = None
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: Optional[str] = None
     """Will be passed down to the individual commits"""
 
@@ -427,6 +430,9 @@ class DataContractRecurringCredit(BaseModel):
     """Will be passed down to the individual commits"""
 
     contract: Optional[DataContractRecurringCreditContract] = None
+
+    custom_fields: Optional[Dict[str, str]] = None
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: Optional[str] = None
     """Will be passed down to the individual commits"""

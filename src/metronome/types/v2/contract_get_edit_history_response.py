@@ -511,6 +511,11 @@ class DataAddRecurringCommitProrationRounding(BaseModel):
 
 
 class DataAddRecurringCommit(BaseModel):
+    """A recurring commit added in a contract edit.
+
+    Leaves out custom_fields, which reflect current values rather than the values at the time of the edit.
+    """
+
     id: str
 
     access_amount: DataAddRecurringCommitAccessAmount
@@ -655,6 +660,11 @@ class DataAddRecurringCreditProrationRounding(BaseModel):
 
 
 class DataAddRecurringCredit(BaseModel):
+    """A recurring credit added in a contract edit.
+
+    Leaves out custom_fields, which reflect current values rather than the values at the time of the edit.
+    """
+
     id: str
 
     access_amount: DataAddRecurringCreditAccessAmount
@@ -886,6 +896,11 @@ class DataAddSubscriptionSeatConfig(BaseModel):
 
 
 class DataAddSubscription(BaseModel):
+    """A subscription added in a contract edit.
+
+    Leaves out the subscription's custom_fields, which reflect current values rather than the values at the time of the edit.
+    """
+
     billing_periods: DataAddSubscriptionBillingPeriods
     """Previous, current, and next billing periods for the subscription."""
 
@@ -927,9 +942,6 @@ class DataAddSubscription(BaseModel):
     If provided, the subscription's price will be in terms of this custom pricing
     unit instead of the fiat currency.
     """
-
-    custom_fields: Optional[Dict[str, str]] = None
-    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: Optional[str] = None
 
@@ -1757,7 +1769,6 @@ class Data(BaseModel):
     add_spend_threshold_configuration: Optional[SpendThresholdConfigurationV2] = None
 
     add_subscriptions: Optional[List[DataAddSubscription]] = None
-    """List of subscriptions on the contract."""
 
     add_usage_filters: Optional[List[DataAddUsageFilter]] = None
 

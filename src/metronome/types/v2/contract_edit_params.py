@@ -196,6 +196,13 @@ class ContractEditParams(TypedDict, total=False):
     invoices. Defaults to true.
     """
 
+    allow_subhour_alignment: bool
+    """If true, `update_contract_end_date` may fall off an hour boundary (e.g.
+
+    1:30 instead of 1:00). Defaults to false, which requires it to be on an hour
+    boundary.
+    """
+
     archive_commits: Iterable[ArchiveCommit]
     """IDs of commits to archive"""
 
@@ -1092,6 +1099,9 @@ class AddRecurringCommit(TypedDict, total=False):
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
 
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: str
     """Will be passed down to the individual commits"""
 
@@ -1273,6 +1283,9 @@ class AddRecurringCredit(TypedDict, total=False):
 
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
+
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: str
     """Will be passed down to the individual commits"""

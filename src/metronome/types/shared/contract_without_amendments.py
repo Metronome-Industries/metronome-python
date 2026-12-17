@@ -1,6 +1,6 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import List, Optional
+from typing import Dict, List, Optional
 from datetime import datetime
 from typing_extensions import Literal
 
@@ -175,6 +175,9 @@ class RecurringCommit(BaseModel):
 
     contract: Optional[RecurringCommitContract] = None
 
+    custom_fields: Optional[Dict[str, str]] = None
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: Optional[str] = None
     """Will be passed down to the individual commits"""
 
@@ -319,6 +322,9 @@ class RecurringCredit(BaseModel):
     """Will be passed down to the individual commits"""
 
     contract: Optional[RecurringCreditContract] = None
+
+    custom_fields: Optional[Dict[str, str]] = None
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: Optional[str] = None
     """Will be passed down to the individual commits"""

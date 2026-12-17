@@ -26,6 +26,13 @@ class ContractUpdateEndDateParams(TypedDict, total=False):
     invoices. Defaults to true.
     """
 
+    allow_subhour_alignment: bool
+    """If true, `ending_before` may fall off an hour boundary (e.g.
+
+    1:30 instead of 1:00). Defaults to false, which requires it to be on an hour
+    boundary.
+    """
+
     ending_before: Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]
     """RFC 3339 timestamp indicating when the contract will end (exclusive).
 

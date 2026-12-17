@@ -770,6 +770,9 @@ class RecurringCommit(TypedDict, total=False):
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
 
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: str
     """Will be passed down to the individual commits"""
 
@@ -971,6 +974,9 @@ class RecurringCredit(TypedDict, total=False):
 
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
+
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: str
     """Will be passed down to the individual commits"""

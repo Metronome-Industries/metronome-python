@@ -82,6 +82,10 @@ class CustomFieldsResource(SyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         key: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -175,6 +179,10 @@ class CustomFieldsResource(SyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         entity_id: str,
         keys: SequenceNotStr[str],
@@ -245,6 +253,10 @@ class CustomFieldsResource(SyncAPIResource):
                 "package_credit",
                 "package_subscription",
                 "package_scheduled_charge",
+                "recurring_commit",
+                "recurring_credit",
+                "package_recurring_commit",
+                "package_recurring_credit",
             ]
         ]
         | Omit = omit,
@@ -317,6 +329,10 @@ class CustomFieldsResource(SyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         key: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -384,6 +400,10 @@ class CustomFieldsResource(SyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         entity_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -398,7 +418,7 @@ class CustomFieldsResource(SyncAPIResource):
         Overwrites
         existing values for matching keys while preserving other fields. All updates are
         transactional—either all values are set or none are. Custom field values are
-        limited to 200 characters each.
+        limited to 400 characters each.
 
         Adding or updating custom fields on credits, commits, or contracts does not emit
         `credit.edit`, `commit.edit`, or `contract.edit` events.
@@ -483,6 +503,10 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         key: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -576,6 +600,10 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         entity_id: str,
         keys: SequenceNotStr[str],
@@ -646,6 +674,10 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
                 "package_credit",
                 "package_subscription",
                 "package_scheduled_charge",
+                "recurring_commit",
+                "recurring_credit",
+                "package_recurring_commit",
+                "package_recurring_credit",
             ]
         ]
         | Omit = omit,
@@ -718,6 +750,10 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         key: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -785,6 +821,10 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ],
         entity_id: str,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
@@ -799,7 +839,7 @@ class AsyncCustomFieldsResource(AsyncAPIResource):
         Overwrites
         existing values for matching keys while preserving other fields. All updates are
         transactional—either all values are set or none are. Custom field values are
-        limited to 200 characters each.
+        limited to 400 characters each.
 
         Adding or updating custom fields on credits, commits, or contracts does not emit
         `credit.edit`, `commit.edit`, or `contract.edit` events.

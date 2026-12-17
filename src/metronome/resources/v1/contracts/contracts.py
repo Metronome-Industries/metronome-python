@@ -136,6 +136,7 @@ class ContractsResource(SyncAPIResource):
         *,
         customer_id: str,
         starting_at: Union[str, datetime],
+        allow_subhour_alignment: bool | Omit = omit,
         billing_provider_configuration: contract_create_params.BillingProviderConfiguration | Omit = omit,
         commits: Iterable[contract_create_params.Commit] | Omit = omit,
         credits: Iterable[contract_create_params.Credit] | Omit = omit,
@@ -305,6 +306,10 @@ class ContractsResource(SyncAPIResource):
         Args:
           starting_at: inclusive contract start time
 
+          allow_subhour_alignment: If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g.
+              1:30 instead of 1:00). Defaults to false, which requires both to be on an hour
+              boundary.
+
           billing_provider_configuration: The billing provider configuration associated with a contract. Provide either an
               ID or the provider and delivery method.
 
@@ -386,6 +391,7 @@ class ContractsResource(SyncAPIResource):
                 {
                     "customer_id": customer_id,
                     "starting_at": starting_at,
+                    "allow_subhour_alignment": allow_subhour_alignment,
                     "billing_provider_configuration": billing_provider_configuration,
                     "commits": commits,
                     "credits": credits,
@@ -1595,6 +1601,7 @@ class ContractsResource(SyncAPIResource):
         contract_id: str,
         customer_id: str,
         allow_ending_before_finalized_invoice: bool | Omit = omit,
+        allow_subhour_alignment: bool | Omit = omit,
         ending_before: Union[str, datetime] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -1622,6 +1629,9 @@ class ContractsResource(SyncAPIResource):
               to incorporate the new end date, you can void and regenerate finalized usage
               invoices. Defaults to true.
 
+          allow_subhour_alignment: If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of
+              1:00). Defaults to false, which requires it to be on an hour boundary.
+
           ending_before: RFC 3339 timestamp indicating when the contract will end (exclusive). If not
               provided, the contract will be updated to be open-ended.
 
@@ -1640,6 +1650,7 @@ class ContractsResource(SyncAPIResource):
                     "contract_id": contract_id,
                     "customer_id": customer_id,
                     "allow_ending_before_finalized_invoice": allow_ending_before_finalized_invoice,
+                    "allow_subhour_alignment": allow_subhour_alignment,
                     "ending_before": ending_before,
                 },
                 contract_update_end_date_params.ContractUpdateEndDateParams,
@@ -1694,6 +1705,7 @@ class AsyncContractsResource(AsyncAPIResource):
         *,
         customer_id: str,
         starting_at: Union[str, datetime],
+        allow_subhour_alignment: bool | Omit = omit,
         billing_provider_configuration: contract_create_params.BillingProviderConfiguration | Omit = omit,
         commits: Iterable[contract_create_params.Commit] | Omit = omit,
         credits: Iterable[contract_create_params.Credit] | Omit = omit,
@@ -1863,6 +1875,10 @@ class AsyncContractsResource(AsyncAPIResource):
         Args:
           starting_at: inclusive contract start time
 
+          allow_subhour_alignment: If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g.
+              1:30 instead of 1:00). Defaults to false, which requires both to be on an hour
+              boundary.
+
           billing_provider_configuration: The billing provider configuration associated with a contract. Provide either an
               ID or the provider and delivery method.
 
@@ -1944,6 +1960,7 @@ class AsyncContractsResource(AsyncAPIResource):
                 {
                     "customer_id": customer_id,
                     "starting_at": starting_at,
+                    "allow_subhour_alignment": allow_subhour_alignment,
                     "billing_provider_configuration": billing_provider_configuration,
                     "commits": commits,
                     "credits": credits,
@@ -3153,6 +3170,7 @@ class AsyncContractsResource(AsyncAPIResource):
         contract_id: str,
         customer_id: str,
         allow_ending_before_finalized_invoice: bool | Omit = omit,
+        allow_subhour_alignment: bool | Omit = omit,
         ending_before: Union[str, datetime] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -3180,6 +3198,9 @@ class AsyncContractsResource(AsyncAPIResource):
               to incorporate the new end date, you can void and regenerate finalized usage
               invoices. Defaults to true.
 
+          allow_subhour_alignment: If true, `ending_before` may fall off an hour boundary (e.g. 1:30 instead of
+              1:00). Defaults to false, which requires it to be on an hour boundary.
+
           ending_before: RFC 3339 timestamp indicating when the contract will end (exclusive). If not
               provided, the contract will be updated to be open-ended.
 
@@ -3198,6 +3219,7 @@ class AsyncContractsResource(AsyncAPIResource):
                     "contract_id": contract_id,
                     "customer_id": customer_id,
                     "allow_ending_before_finalized_invoice": allow_ending_before_finalized_invoice,
+                    "allow_subhour_alignment": allow_subhour_alignment,
                     "ending_before": ending_before,
                 },
                 contract_update_end_date_params.ContractUpdateEndDateParams,

@@ -134,6 +134,13 @@ class ContractCreateParams(TypedDict, total=False):
     starting_at: Required[Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]]
     """inclusive contract start time"""
 
+    allow_subhour_alignment: bool
+    """If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g.
+
+    1:30 instead of 1:00). Defaults to false, which requires both to be on an hour
+    boundary.
+    """
+
     billing_provider_configuration: BillingProviderConfiguration
     """The billing provider configuration associated with a contract.
 
@@ -1567,6 +1574,9 @@ class PackageCustomizationsAddRecurringCommit(TypedDict, total=False):
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
 
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: str
     """Will be passed down to the individual commits"""
 
@@ -1771,6 +1781,9 @@ class PackageCustomizationsAddRecurringCredit(TypedDict, total=False):
 
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
+
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: str
     """Will be passed down to the individual commits"""
@@ -2488,6 +2501,9 @@ class RecurringCommit(TypedDict, total=False):
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
 
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: str
     """Will be passed down to the individual commits"""
 
@@ -2668,6 +2684,9 @@ class RecurringCredit(TypedDict, total=False):
 
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
+
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: str
     """Will be passed down to the individual commits"""
