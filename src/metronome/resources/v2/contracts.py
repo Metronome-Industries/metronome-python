@@ -243,6 +243,7 @@ class ContractsResource(SyncAPIResource):
         add_spend_trackers: Iterable[contract_edit_params.AddSpendTracker] | Omit = omit,
         add_subscriptions: Iterable[contract_edit_params.AddSubscription] | Omit = omit,
         allow_contract_ending_before_finalized_invoice: bool | Omit = omit,
+        allow_subhour_alignment: bool | Omit = omit,
         archive_commits: Iterable[contract_edit_params.ArchiveCommit] | Omit = omit,
         archive_credits: Iterable[contract_edit_params.ArchiveCredit] | Omit = omit,
         archive_scheduled_charges: Iterable[contract_edit_params.ArchiveScheduledCharge] | Omit = omit,
@@ -317,6 +318,10 @@ class ContractsResource(SyncAPIResource):
               to incorporate the new end date, you can void and regenerate finalized usage
               invoices. Defaults to true.
 
+          allow_subhour_alignment: If true, `update_contract_end_date` may fall off an hour boundary (e.g. 1:30
+              instead of 1:00). Defaults to false, which requires it to be on an hour
+              boundary.
+
           archive_commits: IDs of commits to archive
 
           archive_credits: IDs of credits to archive
@@ -377,6 +382,7 @@ class ContractsResource(SyncAPIResource):
                     "add_spend_trackers": add_spend_trackers,
                     "add_subscriptions": add_subscriptions,
                     "allow_contract_ending_before_finalized_invoice": allow_contract_ending_before_finalized_invoice,
+                    "allow_subhour_alignment": allow_subhour_alignment,
                     "archive_commits": archive_commits,
                     "archive_credits": archive_credits,
                     "archive_scheduled_charges": archive_scheduled_charges,
@@ -473,7 +479,8 @@ class ContractsResource(SyncAPIResource):
           name: Updated name for the commit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the commit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and
@@ -585,7 +592,8 @@ class ContractsResource(SyncAPIResource):
           name: Updated name for the credit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the credit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and
@@ -888,6 +896,7 @@ class AsyncContractsResource(AsyncAPIResource):
         add_spend_trackers: Iterable[contract_edit_params.AddSpendTracker] | Omit = omit,
         add_subscriptions: Iterable[contract_edit_params.AddSubscription] | Omit = omit,
         allow_contract_ending_before_finalized_invoice: bool | Omit = omit,
+        allow_subhour_alignment: bool | Omit = omit,
         archive_commits: Iterable[contract_edit_params.ArchiveCommit] | Omit = omit,
         archive_credits: Iterable[contract_edit_params.ArchiveCredit] | Omit = omit,
         archive_scheduled_charges: Iterable[contract_edit_params.ArchiveScheduledCharge] | Omit = omit,
@@ -962,6 +971,10 @@ class AsyncContractsResource(AsyncAPIResource):
               to incorporate the new end date, you can void and regenerate finalized usage
               invoices. Defaults to true.
 
+          allow_subhour_alignment: If true, `update_contract_end_date` may fall off an hour boundary (e.g. 1:30
+              instead of 1:00). Defaults to false, which requires it to be on an hour
+              boundary.
+
           archive_commits: IDs of commits to archive
 
           archive_credits: IDs of credits to archive
@@ -1022,6 +1035,7 @@ class AsyncContractsResource(AsyncAPIResource):
                     "add_spend_trackers": add_spend_trackers,
                     "add_subscriptions": add_subscriptions,
                     "allow_contract_ending_before_finalized_invoice": allow_contract_ending_before_finalized_invoice,
+                    "allow_subhour_alignment": allow_subhour_alignment,
                     "archive_commits": archive_commits,
                     "archive_credits": archive_credits,
                     "archive_scheduled_charges": archive_scheduled_charges,
@@ -1118,7 +1132,8 @@ class AsyncContractsResource(AsyncAPIResource):
           name: Updated name for the commit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the commit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and
@@ -1230,7 +1245,8 @@ class AsyncContractsResource(AsyncAPIResource):
           name: Updated name for the credit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the credit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and

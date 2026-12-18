@@ -135,7 +135,9 @@ class CreditsResource(SyncAPIResource):
           access_schedule: Schedule for distributing the credit to the customer.
 
           priority: If multiple credits or commits are applicable, the one with the lower priority
-              will apply first.
+              will apply first. To consume credits and commits in earliest-expiration-first
+              order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           applicable_contract_ids: Which contract the credit applies to. If not provided, the credit applies to all
               contracts.
@@ -484,7 +486,9 @@ class AsyncCreditsResource(AsyncAPIResource):
           access_schedule: Schedule for distributing the credit to the customer.
 
           priority: If multiple credits or commits are applicable, the one with the lower priority
-              will apply first.
+              will apply first. To consume credits and commits in earliest-expiration-first
+              order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           applicable_contract_ids: Which contract the credit applies to. If not provided, the credit applies to all
               contracts.

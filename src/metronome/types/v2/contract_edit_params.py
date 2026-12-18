@@ -196,6 +196,13 @@ class ContractEditParams(TypedDict, total=False):
     invoices. Defaults to true.
     """
 
+    allow_subhour_alignment: bool
+    """If true, `update_contract_end_date` may fall off an hour boundary (e.g.
+
+    1:30 instead of 1:00). Defaults to false, which requires it to be on an hour
+    boundary.
+    """
+
     archive_commits: Iterable[ArchiveCommit]
     """IDs of commits to archive"""
 
@@ -560,7 +567,9 @@ class AddCommit(TypedDict, total=False):
     priority: float
     """
     If multiple commits are applicable, the one with the lower priority will apply
-    first.
+    first. Defaults to 100 if not specified. To consume credits and commits in
+    earliest-expiration-first order, see
+    [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
     """
 
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
@@ -651,7 +660,9 @@ class AddCredit(TypedDict, total=False):
     priority: float
     """
     If multiple credits are applicable, the one with the lower priority will apply
-    first.
+    first. Defaults to 100 if not specified. To consume credits and commits in
+    earliest-expiration-first order, see
+    [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
     """
 
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
@@ -1092,6 +1103,9 @@ class AddRecurringCommit(TypedDict, total=False):
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
 
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: str
     """Will be passed down to the individual commits"""
 
@@ -1273,6 +1287,9 @@ class AddRecurringCredit(TypedDict, total=False):
 
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
+
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: str
     """Will be passed down to the individual commits"""

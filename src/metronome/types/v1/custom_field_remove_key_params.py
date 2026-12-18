@@ -32,6 +32,10 @@ class CustomFieldRemoveKeyParams(TypedDict, total=False):
             "package_credit",
             "package_subscription",
             "package_scheduled_charge",
+            "recurring_commit",
+            "recurring_credit",
+            "package_recurring_commit",
+            "package_recurring_credit",
         ]
     ]
 

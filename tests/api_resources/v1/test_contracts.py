@@ -53,6 +53,7 @@ class TestContracts:
         contract = client.v1.contracts.create(
             customer_id="13117714-3f05-48e5-a6e9-a66093f13b4d",
             starting_at=parse_datetime("2020-01-01T00:00:00.000Z"),
+            allow_subhour_alignment=True,
             billing_provider_configuration={
                 "billing_provider": "stripe",
                 "billing_provider_configuration_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -406,6 +407,7 @@ class TestContracts:
                         "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                         "applicable_product_tags": ["string"],
+                        "custom_fields": {"foo": "string"},
                         "description": "description",
                         "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -467,6 +469,7 @@ class TestContracts:
                         "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                         "applicable_product_tags": ["string"],
+                        "custom_fields": {"foo": "string"},
                         "description": "description",
                         "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -797,6 +800,7 @@ class TestContracts:
                     "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                     "applicable_product_tags": ["string"],
+                    "custom_fields": {"foo": "string"},
                     "description": "description",
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -856,6 +860,7 @@ class TestContracts:
                     "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                     "applicable_product_tags": ["string"],
+                    "custom_fields": {"foo": "string"},
                     "description": "description",
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -2079,6 +2084,7 @@ class TestContracts:
             contract_id="d7abd0cd-4ae9-4db7-8676-e986a4ebd8dc",
             customer_id="13117714-3f05-48e5-a6e9-a66093f13b4d",
             allow_ending_before_finalized_invoice=True,
+            allow_subhour_alignment=True,
             ending_before=parse_datetime("2020-01-01T00:00:00.000Z"),
         )
         assert_matches_type(ContractUpdateEndDateResponse, contract, path=["response"])
@@ -2128,6 +2134,7 @@ class TestAsyncContracts:
         contract = await async_client.v1.contracts.create(
             customer_id="13117714-3f05-48e5-a6e9-a66093f13b4d",
             starting_at=parse_datetime("2020-01-01T00:00:00.000Z"),
+            allow_subhour_alignment=True,
             billing_provider_configuration={
                 "billing_provider": "stripe",
                 "billing_provider_configuration_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
@@ -2481,6 +2488,7 @@ class TestAsyncContracts:
                         "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                         "applicable_product_tags": ["string"],
+                        "custom_fields": {"foo": "string"},
                         "description": "description",
                         "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -2542,6 +2550,7 @@ class TestAsyncContracts:
                         "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                         "applicable_product_tags": ["string"],
+                        "custom_fields": {"foo": "string"},
                         "description": "description",
                         "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                         "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -2872,6 +2881,7 @@ class TestAsyncContracts:
                     "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                     "applicable_product_tags": ["string"],
+                    "custom_fields": {"foo": "string"},
                     "description": "description",
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -2931,6 +2941,7 @@ class TestAsyncContracts:
                     "anchor_date": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "applicable_product_ids": ["182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e"],
                     "applicable_product_tags": ["string"],
+                    "custom_fields": {"foo": "string"},
                     "description": "description",
                     "ending_before": parse_datetime("2019-12-27T18:11:19.117Z"),
                     "hierarchy_configuration": {"child_access": {"type": "ALL"}},
@@ -4156,6 +4167,7 @@ class TestAsyncContracts:
             contract_id="d7abd0cd-4ae9-4db7-8676-e986a4ebd8dc",
             customer_id="13117714-3f05-48e5-a6e9-a66093f13b4d",
             allow_ending_before_finalized_invoice=True,
+            allow_subhour_alignment=True,
             ending_before=parse_datetime("2020-01-01T00:00:00.000Z"),
         )
         assert_matches_type(ContractUpdateEndDateResponse, contract, path=["response"])

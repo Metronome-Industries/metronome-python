@@ -134,6 +134,13 @@ class ContractCreateParams(TypedDict, total=False):
     starting_at: Required[Annotated[Union[str, datetime], PropertyInfo(format="iso8601")]]
     """inclusive contract start time"""
 
+    allow_subhour_alignment: bool
+    """If true, `starting_at` and `ending_before` may fall off an hour boundary (e.g.
+
+    1:30 instead of 1:00). Defaults to false, which requires both to be on an hour
+    boundary.
+    """
+
     billing_provider_configuration: BillingProviderConfiguration
     """The billing provider configuration associated with a contract.
 
@@ -488,7 +495,9 @@ class Commit(TypedDict, total=False):
     priority: float
     """
     If multiple commits are applicable, the one with the lower priority will apply
-    first.
+    first. Defaults to 100 if not specified. To consume credits and commits in
+    earliest-expiration-first order, see
+    [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
     """
 
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
@@ -582,7 +591,9 @@ class Credit(TypedDict, total=False):
     priority: float
     """
     If multiple credits are applicable, the one with the lower priority will apply
-    first.
+    first. Defaults to 100 if not specified. To consume credits and commits in
+    earliest-expiration-first order, see
+    [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
     """
 
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
@@ -1110,7 +1121,9 @@ class PackageCustomizationsAddCommit(TypedDict, total=False):
     priority: float
     """
     If multiple commits are applicable, the one with the lower priority will apply
-    first.
+    first. Defaults to 100 if not specified. To consume credits and commits in
+    earliest-expiration-first order, see
+    [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
     """
 
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
@@ -1204,7 +1217,9 @@ class PackageCustomizationsAddCredit(TypedDict, total=False):
     priority: float
     """
     If multiple credits are applicable, the one with the lower priority will apply
-    first.
+    first. Defaults to 100 if not specified. To consume credits and commits in
+    earliest-expiration-first order, see
+    [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
     """
 
     rate_type: Literal["COMMIT_RATE", "LIST_RATE"]
@@ -1567,6 +1582,9 @@ class PackageCustomizationsAddRecurringCommit(TypedDict, total=False):
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
 
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: str
     """Will be passed down to the individual commits"""
 
@@ -1771,6 +1789,9 @@ class PackageCustomizationsAddRecurringCredit(TypedDict, total=False):
 
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
+
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: str
     """Will be passed down to the individual commits"""
@@ -2488,6 +2509,9 @@ class RecurringCommit(TypedDict, total=False):
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
 
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
+
     description: str
     """Will be passed down to the individual commits"""
 
@@ -2668,6 +2692,9 @@ class RecurringCredit(TypedDict, total=False):
 
     applicable_product_tags: SequenceNotStr[str]
     """Will be passed down to the individual commits"""
+
+    custom_fields: Dict[str, str]
+    """Custom fields to be added eg. { "key1": "value1", "key2": "value2" }"""
 
     description: str
     """Will be passed down to the individual commits"""
