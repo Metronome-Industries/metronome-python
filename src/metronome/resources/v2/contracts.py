@@ -479,7 +479,8 @@ class ContractsResource(SyncAPIResource):
           name: Updated name for the commit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the commit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and
@@ -591,7 +592,8 @@ class ContractsResource(SyncAPIResource):
           name: Updated name for the credit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the credit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and
@@ -1130,7 +1132,8 @@ class AsyncContractsResource(AsyncAPIResource):
           name: Updated name for the commit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the commit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and
@@ -1242,7 +1245,8 @@ class AsyncContractsResource(AsyncAPIResource):
           name: Updated name for the credit
 
           priority: If multiple commits are applicable, the one with the lower priority will apply
-              first.
+              first. To consume credits and commits in earliest-expiration-first order, see
+              [Controlling the order credits are consumed](https://docs.metronome.com/guides/pricing-packaging/apply-credits-and-commits/prioritization-rules#controlling-the-order-credits-are-consumed).
 
           rate_type: If provided, updates the credit to use the specified rate type for current and
               future invoices. Previously finalized invoices will need to be voided and

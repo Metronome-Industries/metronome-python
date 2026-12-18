@@ -44,7 +44,8 @@ class PaymentGateConfigV2(BaseModel):
 
     Select STRIPE for Metronome to facilitate payment via Stripe. Select EXTERNAL to
     facilitate payment using your own payment integration. Select NONE if you do not
-    wish to payment gate the commit balance.
+    wish to payment gate the commit balance. With NONE, Metronome still finalizes
+    the commit's invoice and sends it to the contract's billing provider.
     """
 
     precalculated_tax_config: Optional[PrecalculatedTaxConfig] = None
